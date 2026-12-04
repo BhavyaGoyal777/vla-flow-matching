@@ -1,0 +1,18 @@
+# Core versions verified by import checks and CPU expert tests on Python 3.11.
+# Real pretrained-model and simulator integration tests are still pending.
+torch==2.10.0
+torchvision==0.25.0
+transformers==4.57.6
+num2words
+peft==0.22.0
+lerobot==0.4.4
+numpy
+Pillow
+PyYAML
+pytest
+tqdm
+safetensors
+huggingface-hub==0.35.3
+matplotlib
+pyarrow
+imageio-ffmpeg
