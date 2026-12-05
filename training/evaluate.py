@@ -56,10 +56,10 @@ import time
 import numpy as np
 import torch
 
-from vla.data.libero import SPATIAL_TASKS, Statistics, rgb_image
-from vla.model.vla import VLA
-from vla.training.trainer import (autocast_context, read_checkpoint, resolve_precision,
-                                   restore_weights, seed_everything)
+from data.libero import SPATIAL_TASKS, Statistics, rgb_image
+from model.vla import VLA
+from training.trainer import (autocast_context, read_checkpoint, resolve_precision,
+                              restore_weights, seed_everything)
 
 
 def wilson_interval(successes, trials):

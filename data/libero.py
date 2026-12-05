@@ -336,7 +336,7 @@ def inspect_data(config, output):
 if __name__ == '__main__':
     import yaml
     parser = argparse.ArgumentParser()
-    parser.add_argument('--config', default='vla/config.yaml')
+    parser.add_argument('--config', default='config.yaml')
     parser.add_argument('--output', default='runs/inspection')
     args = parser.parse_args()
     inspect_data(yaml.safe_load(Path(args.config).read_text()), args.output)

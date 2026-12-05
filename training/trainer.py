@@ -70,9 +70,9 @@ import numpy as np
 import torch
 import yaml
 
-from vla.data.libero import Statistics, build_loaders
-from vla.model.flow_matching import loss_terms, sample_actions
-from vla.model.vla import VLA
+from data.libero import Statistics, build_loaders
+from model.flow_matching import loss_terms, sample_actions
+from model.vla import VLA
 
 
 def seed_everything(seed):

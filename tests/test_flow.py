@@ -13,7 +13,7 @@
 #    This checks the inference time direction and integration step size.
 # ============================================================
 import torch
-from vla.model.flow_matching import interpolate, masked_error, sample_actions
+from model.flow_matching import interpolate, masked_error, sample_actions
 
 
 def test_endpoints_and_sign():

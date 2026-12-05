@@ -14,6 +14,7 @@ backbone:
     # Select text attention only, or add the vision encoder attention too.
     scope: text_and_vision
     vision_target_modules: [q_proj, k_proj, v_proj, out_proj]
+    gradient_checkpointing: true
   cache_features: false
 expert:
   width: 256

@@ -9,18 +9,15 @@ requires-python = ">=3.11,<3.13"
 dynamic = ["dependencies"]
 
 [tool.setuptools.dynamic]
-dependencies = {file = ["vla/requirements.txt"]}
+dependencies = {file = ["requirements.txt"]}
 
 [project.optional-dependencies]
 data = ["lerobot[transformers-dep]>=0.4.3,<0.5"]
 sim = ["lerobot[libero,transformers-dep]>=0.4.3,<0.5; sys_platform == 'linux'"]
 
 [tool.setuptools.packages.find]
-include = ["vla*"]
-
-[tool.setuptools.package-data]
-vla = ["config.yaml"]
+include = ["data*", "model*", "training*"]
 
 [tool.pytest.ini_options]
-testpaths = ["vla/tests"]
+testpaths = ["tests"]
 markers = ["integration: downloads real pretrained weights; opt in with VLA_INTEGRATION=1"]

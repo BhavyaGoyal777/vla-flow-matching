@@ -15,7 +15,7 @@
 # ============================================================
 import torch
 
-from vla.data.libero import ActionWindows, Statistics, collate_samples, split_episodes
+from data.libero import ActionWindows, Statistics, collate_samples, split_episodes
 
 
 def make_episode(identifier, task_id, length, offset=0.0):

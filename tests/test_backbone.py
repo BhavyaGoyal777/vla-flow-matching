@@ -18,7 +18,7 @@ from transformers import SmolVLMConfig, SmolVLMModel
 from transformers.models.llama.configuration_llama import LlamaConfig
 from transformers.models.smolvlm.configuration_smolvlm import SmolVLMVisionConfig
 
-from vla.model.backbone import Backbone
+from model.backbone import Backbone
 
 
 class FakeProcessor:
@@ -52,7 +52,8 @@ def config(lora, scope="text_transformer"):
             "lora": {"enabled": lora, "scope": scope, "rank": 2,
                      "alpha": 4, "dropout": 0.0,
                      "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"],
-                     "vision_target_modules": ["q_proj", "k_proj", "v_proj", "out_proj"]}}
+                     "vision_target_modules": ["q_proj", "k_proj", "v_proj", "out_proj"],
+                     "gradient_checkpointing": scope == "text_and_vision"}}
 
 
 def test_frozen_backbone_features_and_masks():
@@ -83,6 +84,7 @@ def test_text_and_vision_lora_targets_both_encoders_and_trains_vision_adapters()
     assert not any("connector" in name and parameter.requires_grad
                    for name, parameter in backbone.named_parameters())
 
+    backbone.train()
     features, _ = backbone([[object(), object()]], ["move the bowl"])
     vision_features = backbone.model.get_base_model().get_image_features(processor.pixel_values)
     (features.sum() + vision_features.sum()).backward()

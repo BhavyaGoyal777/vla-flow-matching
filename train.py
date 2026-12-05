@@ -15,11 +15,11 @@
 #    creates [B,8] state and [B,H,7] action batches, trains the model and saves
 #    checkpoints. This file does not compute gradients or sample actions.
 # ============================================================
-"""CLI: uv run python -m vla.train --config vla/config.yaml --lora false."""
+"""CLI: uv run python train.py --config config.yaml --lora false."""
 import argparse
 from pathlib import Path
 import yaml
-from vla.training.trainer import read_checkpoint, train
+from training.trainer import read_checkpoint, train
 
 
 def parse_bool(value):
@@ -30,7 +30,7 @@ def parse_bool(value):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--config', default='vla/config.yaml')
+    parser.add_argument('--config', default='config.yaml')
     parser.add_argument('--lora', type=parse_bool)
     parser.add_argument('--output-dir')
     parser.add_argument('--resume')

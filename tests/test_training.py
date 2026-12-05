@@ -17,11 +17,11 @@ import torch
 import tempfile
 from torch import nn
 
-from vla.data.libero import Statistics
-from vla.model.action_expert import ActionExpert
-from vla.model.flow_matching import flow_loss
-from vla.training.trainer import (make_optimizer, make_scheduler, read_checkpoint,
-                                  restore_weights, save_checkpoint, train_update)
+from data.libero import Statistics
+from model.action_expert import ActionExpert
+from model.flow_matching import flow_loss
+from training.trainer import (make_optimizer, make_scheduler, read_checkpoint,
+                              restore_weights, save_checkpoint, train_update)
 
 
 class FakeBackbone(nn.Module):

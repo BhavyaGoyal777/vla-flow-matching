@@ -23,6 +23,9 @@
 #    projection. Keep the vision encoder in training mode only when its adapters
 #    are enabled; keep the frozen connector in evaluation mode. With LoRA off,
 #    keep the entire backbone in evaluation mode during policy training.
+#    If configured, gradient checkpointing saves selected layer activations
+#    and recomputes them during backpropagation, trading extra compute for less
+#    GPU memory. This is especially useful when both encoders have adapters.
 #
 # 3. PREPARE EACH CURRENT OBSERVATION
 #    Receive exactly two RGB images and one instruction per batch item. Build
@@ -111,6 +114,11 @@ class Backbone(nn.Module):
             if self.lora_scope == 'text_and_vision':
                 self.target_names.extend(resolve_vision_attention_linear_names(
                     model, lora['vision_target_modules']))
+            if lora.get('gradient_checkpointing', False):
+                if not hasattr(model, 'gradient_checkpointing_enable'):
+                    raise ValueError('This backbone does not support gradient checkpointing')
+                model.gradient_checkpointing_enable(
+                    gradient_checkpointing_kwargs={'use_reentrant': False})
             model = get_peft_model(model, LoraConfig(r=lora['rank'], lora_alpha=lora['alpha'],
                                     lora_dropout=lora['dropout'], target_modules=self.target_names,
                                     bias='none'))

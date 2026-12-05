@@ -15,8 +15,8 @@
 #    checks of shape and math, not real LIBERO success measurements.
 # ============================================================
 import torch
-from vla.model.action_expert import ActionExpert
-from vla.model.flow_matching import flow_loss
+from model.action_expert import ActionExpert
+from model.flow_matching import flow_loss
 
 
 def small_expert():
@@ -66,7 +66,7 @@ def test_base_config_shapes_backward_and_sampling():
     """Exercise the actual configured expert, not just the reduced test model."""
     from pathlib import Path
     import yaml
-    from vla.model.flow_matching import sample_actions
+    from model.flow_matching import sample_actions
 
     config = yaml.safe_load((Path(__file__).parents[1] / "config.yaml").read_text())
     expert_config = dict(config["expert"])

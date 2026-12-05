@@ -32,9 +32,9 @@
 # ============================================================
 """Policy composition: encode once, then train or integrate the action expert."""
 from torch import nn
-from vla.model.action_expert import ActionExpert
-from vla.model.backbone import Backbone
-from vla.model.flow_matching import loss_terms, sample_actions
+from model.action_expert import ActionExpert
+from model.backbone import Backbone
+from model.flow_matching import loss_terms, sample_actions
 
 
 class VLA(nn.Module):
